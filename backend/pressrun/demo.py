@@ -18,6 +18,10 @@ DEMO_MARKS = (
     ("MP-312", 312, "M-A", "直通管#S22", 13, .94, .21, 0, .73, "pending", "", None),
     ("MP-313", 313, "M-B", "练机样#N08", 58, .3, 4.3, 6, .22, "scrapped", "缺笔和偏边同时存在，保留追索号。", "operator@demo.test"),
 )
+# 翻面补扫样张：MP-312 铜管反光时翻面补扫一次，读数清晰。
+DEMO_RESCANS = (
+    ("MP-312", 8, .98, .18, 0, .82, "operator@demo.test"),
+)
 
 
 def known_samples(code, seed):
@@ -59,6 +63,12 @@ def seed(db):
             VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             ON DUPLICATE KEY UPDATE mark_code=mark_code""",
             (mark, "R-2608", *fields),
+        )
+    for mark, *fields in DEMO_RESCANS:
+        db.execute(
+            """INSERT INTO mark_rescans(mark_code,glare_pct,confidence,offset_mm,missing_ticks,contrast,recorded_by)
+            VALUES (%s,%s,%s,%s,%s,%s,%s) ON DUPLICATE KEY UPDATE mark_code=mark_code""",
+            (mark, *fields),
         )
     db.execute(
         """INSERT INTO sealouts(code,roll_code,first_num,last_num,disposition,machine,clerk,note,closed_at)

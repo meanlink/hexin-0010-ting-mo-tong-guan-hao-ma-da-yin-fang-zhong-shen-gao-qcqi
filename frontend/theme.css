@@ -71,8 +71,18 @@
 .sample-detail dd { margin: 0; font: 700 1.02rem var(--digits); }
 .sample-detail p { margin: .55rem 0 .35rem; font-size: .86rem; }
 .sample-detail form { display: grid; grid-template-columns: .7fr 1.1fr auto; align-items: end; gap: .5rem; margin-top: .4rem; }
+.sample-detail form.verdict-form:has(select[name="reading"]) { grid-template-columns: .75fr .9fr 1.2fr auto; }
 .sample-detail label { font-size: .81rem; }
 .sample-risk { font-weight: 700; }
+.sample-risk.stale { color: var(--muted); font-style: italic; }
+.reading-block { border-top: 1px dashed var(--line); padding-top: .35rem; margin-top: .35rem; }
+.reading-block h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin: 0 0 .35rem; font-size: .95rem; }
+.reading-block h3 .sample-risk { font-size: .8rem; font-weight: 600; }
+.reading-block.rescan h3 { color: var(--accent); }
+.chosen-reading { color: var(--muted); font-size: .82rem; }
+.rescan-widget { margin-top: .5rem; }
+.rescan-widget summary { color: var(--accent); font-weight: 700; cursor: pointer; font-size: .84rem; }
+.rescan-widget .scan-form { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin-top: .6rem; }
 .evidence-top { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
 .model-layout { display: grid; grid-template-columns: minmax(240px,.9fr) minmax(0,1.5fr); gap: clamp(1rem, 3vw, 2.6rem); }
 .validation-sheet { background: var(--surface); border-top: 4px solid var(--accent); padding: 1rem; align-self: start; }

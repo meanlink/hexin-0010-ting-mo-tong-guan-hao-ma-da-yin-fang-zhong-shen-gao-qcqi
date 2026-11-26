@@ -1,7 +1,7 @@
 import {can, esc, pollJob} from "../ui.js";
 import * as data from "../press-api.js";
 import {activeRoll} from "../press-state.js";
-import {features} from "../press-codes.js";
+import {features, readings} from "../press-codes.js";
 import {action, percent} from "../press-utils.js";
 import {heading, feedback, wireRoll} from "../components/press-header.js";
 
@@ -36,7 +36,7 @@ export async function classifier(root) {
         <strong>${item.score.toFixed(3)}</strong></div>`).join("")}
       <h2>拟合时的待判样签</h2>
       <ol class="ranked-samples">${[...model.pending].sort((a, b) => b.risk - a.risk).map(mark =>
-        `<li><span>${esc(mark.mark_code)}</span><b>${percent(mark.risk)}</b></li>`).join("") || "<li>拟合时没有待判印记</li>"}</ol>
+        `<li><span>${esc(mark.mark_code)} · ${readings[mark.reading] ?? mark.reading}</span><b>${percent(mark.risk)}</b></li>`).join("") || "<li>拟合时没有待判印记</li>"}</ol>
       <p class="model-hash">样张指纹 <code>${esc(model.signature.slice(0, 18))}</code></p></section></div>`
     : '<p class="empty">先对当前号卷的基准样张拟合，再回核验页判读。</p>'}`;
   const fit = root.querySelector("[data-train]");

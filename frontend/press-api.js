@@ -7,6 +7,7 @@ export const cells = roll => api(path(roll) + "/cells");
 export const marks = roll => api(path(roll) + "/marks");
 export const issue = (roll, field) => send(path(roll) + "/issue", field);
 export const submitMark = (roll, field) => send(path(roll) + "/marks", field);
+export const rescanMark = (mark, field) => send(`/marks/${encodeURIComponent(mark)}/rescan`, field);
 export const reviewMark = (mark, field) => send(`/marks/${encodeURIComponent(mark)}/verdict`, field, "PUT");
 export const latestModel = roll => api(path(roll) + "/model");
 export const fitModel = roll => send(path(roll) + "/model");

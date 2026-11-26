@@ -2,6 +2,7 @@ export const cellStates = {
   available: "可发", issued: "已领", marked: "待判", retained: "留号", quarantine: "隔离", void: "封废",
 };
 export const markStates = {pending: "待复核", accepted: "合格", scrapped: "作废"};
+export const readings = {original: "原扫", rescan: "补扫"};
 export const dispositions = {release: "回收未用", void: "封废留痕"};
 export const machines = {"M-A": "A 工位", "M-B": "B 工位"};
 export const features = {

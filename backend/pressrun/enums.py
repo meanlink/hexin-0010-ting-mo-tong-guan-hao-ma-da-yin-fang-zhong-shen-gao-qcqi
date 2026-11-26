@@ -15,6 +15,11 @@ class CellState(StrEnum):
     VOID = "void"
 
 
+class Reading(StrEnum):
+    ORIGINAL = "original"
+    RESCAN = "rescan"
+
+
 class Verdict(StrEnum):
     ACCEPTED = "accepted"
     SCRAPPED = "scrapped"

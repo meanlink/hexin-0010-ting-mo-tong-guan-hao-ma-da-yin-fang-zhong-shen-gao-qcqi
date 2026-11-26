@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from .enums import Disposition, Machine, Verdict
+from .enums import Disposition, Machine, Reading, Verdict
 
 
 class Span(BaseModel):
@@ -15,16 +15,23 @@ class Span(BaseModel):
         return self
 
 
-class MarkInput(BaseModel):
-    mark_code: str = Field(pattern=r"^[A-Z0-9-]{3,24}$")
-    ordinal_num: int = Field(ge=1, le=99999)
-    machine: Machine
-    pipe_alias: str = Field(min_length=2, max_length=30)
+class ImpressionInput(BaseModel):
     glare_pct: float = Field(ge=0, le=100)
     confidence: float = Field(ge=0, le=1)
     offset_mm: float = Field(ge=0, le=10)
     missing_ticks: int = Field(ge=0, le=12)
     contrast: float = Field(ge=0, le=1)
+
+
+class MarkInput(ImpressionInput):
+    mark_code: str = Field(pattern=r"^[A-Z0-9-]{3,24}$")
+    ordinal_num: int = Field(ge=1, le=99999)
+    machine: Machine
+    pipe_alias: str = Field(min_length=2, max_length=30)
+
+
+class RescanInput(ImpressionInput):
+    pass
 
 
 class ClerkNote(BaseModel):
@@ -38,6 +45,7 @@ class ClerkNote(BaseModel):
 
 class ReviewInput(ClerkNote):
     decision: Verdict
+    reading: Reading | None = None
 
 
 class CloseoutInput(Span, ClerkNote):

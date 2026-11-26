@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from .features import DISCRETE, FEATURES, Impression
 
 SEED = 37
-FORMAT_VERSION = "mutual-information-gbc-1"
+FORMAT_VERSION = "mutual-information-gbc-2"
 
 
 def fingerprint(training, pending):
@@ -19,7 +19,9 @@ def fingerprint(training, pending):
         "training": [
             [row["sample_code"], row["defect"], Impression.read(row).vector] for row in training
         ],
-        "pending": [[row["mark_code"], Impression.read(row).vector] for row in pending],
+        "pending": [
+            [row["mark_code"], row["reading"], Impression.read(row).vector] for row in pending
+        ],
     }
     return sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
@@ -54,7 +56,7 @@ def fit(training, pending):
             for index, name in enumerate(FEATURES)
         ],
         "pending": [
-            {"mark_code": row["mark_code"], "risk": round(probability, 5)}
+            {"mark_code": row["mark_code"], "reading": row["reading"], "risk": round(probability, 5)}
             for row, probability in zip(pending, probabilities)
         ],
     }
